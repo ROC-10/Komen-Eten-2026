@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant AuRo — Komen Eten 2026</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #071912;
+            --bg-card: #0d281e;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-light: #f4f4f0;
+            --text-muted: #a3b8b0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 85px;
+        }
+        #snow-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1000;
+        }
+        .snowflake {
+            position: absolute; top: -10px; color: rgba(255, 255, 255, 0.7);
+            font-size: 1em; user-select: none; animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(105vh); } }
+        header {
+            text-align: center; padding: 40px 20px 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            background: radial-gradient(circle at top, #12382a 0%, var(--bg-dark) 80%);
+        }
+        .subtitle {
+            font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 6px; font-weight: 600;
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+            font-weight: 700; color: var(--gold-light); line-height: 1.05; margin-bottom: 6px;
+        }
+        .chefs-tagline {
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.15rem; color: var(--text-light); margin-bottom: 10px;
+        }
+        .divider { color: var(--gold); font-size: 1.1rem; letter-spacing: 5px; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .welcome-box {
+            text-align: center; margin-bottom: 20px; padding: 15px;
+            background-color: rgba(212, 175, 55, 0.08); border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2); font-size: 0.85rem; color: var(--gold-light);
+        }
+        .course-card {
+            background-color: var(--bg-card); border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px; padding: 22px; margin-bottom: 18px; text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4); transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer;
+        }
+        .course-card:hover { border-color: var(--gold); }
+        .course-label {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2.5px;
+            color: var(--gold); margin-bottom: 6px; display: block;
+        }
+        .course-title {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.65rem;
+            font-weight: 600; color: var(--gold-light); margin-bottom: 8px;
+        }
+        .course-desc { font-size: 0.9rem; color: var(--text-light); font-weight: 300; }
+        .course-extra {
+            display: none; margin-top: 12px; padding-top: 12px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.3); font-size: 0.8rem;
+            color: var(--text-muted); font-style: italic;
+        }
+        .course-card.open .course-extra { display: block; }
+        .tap-hint {
+            text-align: center; font-size: 0.75rem; color: var(--text-muted);
+            margin-bottom: 15px; font-style: italic;
+        }
+        .wine-item {
+            background-color: var(--bg-card); border-left: 3px solid var(--gold);
+            border-radius: 8px; padding: 18px; margin-bottom: 15px;
+        }
+        .wine-pairing { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); }
+        .wine-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold-light); margin: 4px 0; }
+        .wine-notes { font-size: 0.85rem; color: var(--text-muted); }
+        .bts-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .bts-card {
+            background-color: var(--bg-card); border-radius: 12px;
+            overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .bts-placeholder {
+            width: 100%; height: 200px; background: linear-gradient(45deg, #092017, #164231);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold); font-size: 0.85rem; text-align: center; padding: 20px;
+        }
+        .bts-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .bts-caption { padding: 15px; font-size: 0.85rem; color: var(--text-light); }
+        .review-section {
+            background-color: var(--bg-card); border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px; padding: 20px; margin-bottom: 20px;
+        }
+        .review-section h3 {
+            font-family: 'Cormorant Garamond', serif; color: var(--gold-light); font-size: 1.5rem;
+            margin-bottom: 15px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 8px;
+        }
+        .rating-row {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .rating-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .rating-label { font-size: 0.9rem; color: var(--text-light); }
+        .stars { display: flex; gap: 5px; }
+        .star { font-size: 1.4rem; color: #3a5248; cursor: pointer; transition: color 0.2s, transform 0.1s; }
+        .star.selected { color: var(--gold); }
+        .star:active { transform: scale(1.2); }
+        textarea, input[type="text"], select {
+            width: 100%; background-color: var(--bg-dark); border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 8px; padding: 12px; color: var(--text-light);
+            font-family: 'Montserrat', sans-serif; font-size: 0.9rem; margin-top: 10px;
+        }
+        .btn-gold {
+            width: 100%; background: linear-gradient(135deg, #d4af37 0%, #aa8520 100%);
+            color: #071912; border: none; border-radius: 8px; padding: 14px;
+            font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.95rem;
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer; margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        #review-result {
+            display: none; margin-top: 20px; padding: 20px;
+            background-color: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold);
+            border-radius: 12px; text-align: center;
+        }
+        nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; background-color: #05120d;
+            border-top: 1px solid rgba(212, 175, 55, 0.3); display: flex;
+            justify-content: space-around; padding: 10px 5px; z-index: 999;
+        }
+        .nav-btn {
+            background: none; border: none; color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif; font-size: 0.7rem;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            cursor: pointer; width: 25%; transition: color 0.2s;
+        }
+        .nav-btn span.icon { font-size: 1.3rem; }
+        .nav-btn.active { color: var(--gold); font-weight: 600; }
+    </style>
+</head>
+
+<body>
+    <div id="snow-container"></div>
+
+    <header>
+        <div class="subtitle">Komen Eten 2026</div>
+        <h1>Restaurant AuRo</h1>
+        <div class="chefs-tagline">Door Chefs Robin & Aurélie</div>
+        <div class="divider">✦ ✦ ✦</div>
+    </header>
+
+    <div class="container">
+        <!-- TAB 1: MENU -->
+        <div id="tab-menu" class="tab-content active">
+            <div class="welcome-box">
+                Welkom beste gasten <strong>Hanne & Sebastian</strong>! Leun achterover en laat je vanavond culinair verwennen door team AuRo.
+            </div>
+            <p class="tap-hint">Tik op een gerecht voor de toelichting van Chefs Robin & Aurélie</p>
+
+            <div class="course-card" onclick="this.classList.toggle('open')">
+                <span class="course-label">Amuse-Bouche</span>
+                <h2 class="course-title">Ambachtelijke Garnalenkroket</h2>
+                <p class="course-desc">Krokant gebakken kroketje gevuld met grijze Noordzeegarnalen, geserveerd met huisgeklopte mayonaise.</p>
+                <div class="course-extra"><strong>Chef's note:</strong> Een klassieke start met verse kruiden en een vleugje citroen om de smaakpapillen wakker te schudden.</div>
+            </div>
+
+            <div class="course-card" onclick="this.classList.toggle('open')">
+                <span class="course-label">Voorgerecht</span>
+                <h2 class="course-title">Rosé Gebakken Eendenborst</h2>
+                <p class="course-desc">Malse eendenborstfilet met een fluweelzachte, lichte portsaus en een verfijnde bereiding van knolselderij.</p>
+                <div class="course-extra"><strong>Chef's note:</strong> Met veel geduld gegaard voor een boterzachte structuur en een heerlijk krokant velletje.</div>
+            </div>
+
+            <div class="course-card" onclick="this.classList.toggle('open')">
+                <span class="course-label">Hoofdgerecht</span>
+                <h2 class="course-title">Scampi & Handgevormde Ravioli</h2>
+                <p class="course-desc">Gegrilde scampispies op een bedje van verse ravioli gevuld met bospaddenstoelen, roomkaas en Parmezaan. Afgewerkt met een frisse citroen-beurre blanc en groene asperges.</p>
+                <div class="course-extra"><strong>Chef's note:</strong> De rijke, aardse smaken van de paddenstoelenravioli worden prachtig in balans gebracht door de frisse citrustonen in de botersaus.</div>
+            </div>
+
+            <div class="course-card" onclick="this.classList.toggle('open')">
+                <span class="course-label">Dessert</span>
+                <h2 class="course-title">Moelleux au Chocolat</h2>
+                <p class="course-desc">Warm chocoladetaartje met een lopende kern van pure chocolade, vergezeld van frisse frambozen.</p>
+                <div class="course-extra"><strong>Chef's note:</strong> Dé favoriet van Chef Aurélie! Direct uit de oven geserveerd zodat de chocolade smelt zodra je lepel hem raakt.</div>
+            </div>
+        </div>
+
+        <!-- TAB 2: DRANKEN -->
+        <div id="tab-drinks" class="tab-content">
+            <h2 class="course-title" style="text-align:center; margin-bottom:20px;">Wijnarrangement & Dranken</h2>
+
+            <div class="wine-item">
+                <span class="wine-pairing">Bij de Amuse</span>
+                <h3 class="wine-name">Feestelijke Bubbel (Vul hier je merk in)</h3>
+                <p class="wine-notes">Fris, droog en verfijnd. De zuren snijden prachtig door de romige mayonaise en het krokante korstje van de garnalenkroket.</p>
+            </div>
+
+            <div class="wine-item">
+                <span class="wine-pairing">Bij het Voorgerecht</span>
+                <h3 class="wine-name">Soepele Rode Wijn (bijv. Pinot Noir)</h3>
+                <p class="wine-notes">Rode bessen en een lichte kruidigheid die naadloos aansluiten bij het rijke vlees van de eend en de zoete toets van de port.</p>
+            </div>
+
+            <div class="wine-item">
+                <span class="wine-pairing">Bij het Hoofdgerecht</span>
+                <h3 class="wine-name">Volle Witte Wijn (bijv. Chardonnay)</h3>
+                <p class="wine-notes">Een rijke, ronde witte wijn met een vleugje houtrijping die zowel de scampi als de romige beurre blanc kan dragen.</p>
+            </div>
+
+            <div class="wine-item">
+                <span class="wine-pairing">Voor Sebastian & Alcoholvrij</span>
+                <h3 class="wine-name">Feestelijke Mocktails & Sapjes</h3>
+                <p class="wine-notes">Speciaal geselecteerde bruisende dranken, kinderchampagne of huisgemaakte mocktail zodat niemand iets tekortkomt!</p>
+            </div>
+        </div>
+
+        <!-- TAB 3: BEHIND THE SCENES -->
+        <div id="tab-bts" class="tab-content">
+            <h2 class="course-title" style="text-align:center; margin-bottom:20px;">Behind the Scenes</h2>
+            <p class="tap-hint">Een exclusief kijkje in de keuken van Robin & Aurélie</p>
+
+            <div class="bts-grid">
+                <div class="bts-card">
+                    <div class="bts-placeholder">📸 Plaats hier een foto van Chefs Robin & Aurélie in actie</div>
+                    <div class="bts-caption"><strong>De voorbereiding:</strong> Het keukenduo van AuRo druk in de weer om alle ingrediënten tot in de puntjes voor te bereiden.</div>
+                </div>
+
+                <div class="bts-card">
+                    <div class="bts-placeholder">🔥 Plaats hier een foto van de ravioli of de keukenchaos</div>
+                    <div class="bts-caption"><strong>Mise-en-place:</strong> Concentratie op topniveau in de keuken voor onze speciale gasten Hanne en Sebastian.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: BEOORDEEL DE CHEF -->
+        <div id="tab-review" class="tab-content">
+            <h2 class="course-title" style="text-align:center; margin-bottom:5px;">Komen Eten Jury</h2>
+            <p class="tap-hint">Hanne & Sebastian: geef jullie eerlijke (maar milde) punten aan Chefs Robin & Aurélie!</p>
+
+            <div class="review-section">
+                <h3>1. Kwaliteit van het eten</h3>
+                <div class="rating-row" data-category="Amuse">
+                    <span class="rating-label">Amuse (Garnalenkroket)</span>
+                    <div class="stars">
+                        <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
+                    </div>
+                </div>
+                <div class="rating-row" data-category="Voorgerecht">
+                    <span class="rating-label">Voorgerecht (Eendenborst)</span>
+                    <div class="stars">
+                        <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
+                    </div>
+                </div>
+                <div class="rating-row" data-category="Hoofdgerecht">
+                    <span class="rating-label">Hoofdgerecht (Scampi & Ravioli)</span>
+                    <div class="stars">
+                        <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
+                    </div>
+                </div>
+                <div class="rating-row" data-category="Dessert">
+                    <span class="rating-label">Dessert (Chocoladefondant)</span>
+                    <div class="stars">
+                        <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h3>2. De Totaalbeleving</h3>
+                <div class="rating-row" data-category="Dranken">
+                    <span class="rating-label">Aangepaste dranken</span>
+                    <div class="stars">
+                        <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
+                    </div>
+                </div>
+                <div class="rating-row" data-category="Sfeer">
+                    <span class="rating-label">Sfeer & Gezelligheid</span>
+                    <div class="stars">
+                        <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h3>3. Jurylid & Commentaar</h3>
+                <select id="guest-name">
+                    <option value="Hanne">Jurylid: Hanne</option>
+                    <option value="Sebastian">Jurylid: Sebastian</option>
+                </select>
+                <textarea id="guest-comment" rows="3" placeholder="Laat een berichtje achter voor Chefs Robin & Aurélie..."></textarea>
+                <button class="btn-gold" onclick="submitReview()">Punten Indienen</button>
+            </div>
+
+            <div id="review-result">
+                <h3 style="font-family:'Cormorant Garamond', serif; color:var(--gold-light); font-size:1.6rem;">Bedankt voor jullie oordeel! 🥂</h3>
+                <p id="score-summary" style="margin: 10px 0; font-size:0.9rem;"></p>
+                <button class="btn-gold" style="margin-top:10px; font-size:0.8rem;" onclick="shareWhatsApp()">Deel punten via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('menu', this)">
+            <span class="icon">🍽️</span>
+            <span>Menu</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('drinks', this)">
+            <span class="icon">🍷</span>
+            <span>Dranken</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('bts', this)">
+            <span class="icon">📸</span>
+            <span>Making-of</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('review', this)">
+            <span class="icon">⭐</span>
+            <span>Jury</span>
+        </button>
+    </nav>
+
+    <script>
+        function switchTab(tabName, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 35; i++) {
+                let flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                flake.style.opacity = Math.random() * 0.6 + 0.2;
+                flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                container.appendChild(flake);
+            }
+        }
+        createSnow();
+
+        const ratings = {};
+        document.querySelectorAll('.rating-row').forEach(row => {
+            const category = row.getAttribute('data-category');
+            const stars = row.querySelectorAll('.star');
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const val = parseInt(star.getAttribute('data-val'));
+                    ratings[category] = val;
+                    stars.forEach(s => {
+                        if (parseInt(s.getAttribute('data-val')) <= val) {
+                            s.classList.add('selected');
+                        } else {
+                            s.classList.remove('selected');
+                        }
+                    });
+                });
+            });
+        });
+
+        let whatsappText = "";
+        function submitReview() {
+            const name = document.getElementById('guest-name').value;
+            const comment = document.getElementById('guest-comment').value;
+            let total = 0;
+            let count = 0;
+            let details = "";
+            for (const [cat, score] of Object.entries(ratings)) {
+                total += score;
+                count++;
+                details += `• ${cat}: ${'⭐'.repeat(score)}\n`;
+            }
+            const avg = count > 0 ? (total / count).toFixed(1) : "5.0";
+            document.getElementById('score-summary').innerHTML = `Eindscore van <strong>${name}</strong> voor Restaurant AuRo: <strong>${avg} / 5</strong>`;
+            document.getElementById('review-result').style.display = 'block';
+            whatsappText = `🎄 *Komen Eten 2026 — Restaurant AuRo* 🎄\nJurylid: *${name}*\nEindscore voor Chefs Robin & Aurélie: *${avg}/5*\n\n${details}`;
+            if(comment) whatsappText += `\n💬 "${comment}"`;
+        }
+
+        function shareWhatsApp() {
+            const url = `https://whatsapp.com{encodeURIComponent(whatsappText)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
