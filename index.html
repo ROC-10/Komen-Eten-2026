@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant AuRo — Komen Eten 2026</title>
+    <title>Table d'AuRo — Komen Eten 2026</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #071912;
-            --bg-card: #0d281e;
-            --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --text-light: #f4f4f0;
-            --text-muted: #a3b8b0;
+            --bg-dark: #070d19;
+            --bg-card: #0e1a2e;
+            --silver: #c0c8d4;
+            --silver-light: #eef2f7;
+            --text-light: #f4f6f9;
+            --text-muted: #9aa7b8;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -28,28 +28,28 @@
             pointer-events: none; z-index: 1000;
         }
         .snowflake {
-            position: absolute; top: -10px; color: rgba(255, 255, 255, 0.7);
+            position: absolute; top: -10px; color: rgba(238, 242, 247, 0.8);
             font-size: 1em; user-select: none; animation: fall linear infinite;
         }
         @keyframes fall { to { transform: translateY(105vh); } }
         header {
             text-align: center; padding: 40px 20px 25px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-            background: radial-gradient(circle at top, #12382a 0%, var(--bg-dark) 80%);
+            border-bottom: 1px solid rgba(192, 200, 212, 0.3);
+            background: radial-gradient(circle at top, #16294a 0%, var(--bg-dark) 80%);
         }
         .subtitle {
             font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
-            color: var(--gold); margin-bottom: 6px; font-weight: 600;
+            color: var(--silver); margin-bottom: 6px; font-weight: 600;
         }
         h1 {
             font-family: 'Cormorant Garamond', serif; font-size: 3rem;
-            font-weight: 700; color: var(--gold-light); line-height: 1.05; margin-bottom: 6px;
+            font-weight: 700; color: var(--silver-light); line-height: 1.05; margin-bottom: 6px;
         }
         .chefs-tagline {
             font-family: 'Cormorant Garamond', serif; font-style: italic;
             font-size: 1.15rem; color: var(--text-light); margin-bottom: 10px;
         }
-        .divider { color: var(--gold); font-size: 1.1rem; letter-spacing: 5px; }
+        .divider { color: var(--silver); font-size: 1.1rem; letter-spacing: 5px; }
         .container { max-width: 600px; margin: 0 auto; padding: 20px; }
         .tab-content { display: none; animation: fadeIn 0.5s ease; }
         .tab-content.active { display: block; }
@@ -59,27 +59,27 @@
         }
         .welcome-box {
             text-align: center; margin-bottom: 20px; padding: 15px;
-            background-color: rgba(212, 175, 55, 0.08); border-radius: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.2); font-size: 0.85rem; color: var(--gold-light);
+            background-color: rgba(192, 200, 212, 0.08); border-radius: 10px;
+            border: 1px solid rgba(192, 200, 212, 0.25); font-size: 0.85rem; color: var(--silver-light);
         }
         .course-card {
-            background-color: var(--bg-card); border: 1px solid rgba(212, 175, 55, 0.25);
+            background-color: var(--bg-card); border: 1px solid rgba(192, 200, 212, 0.25);
             border-radius: 12px; padding: 22px; margin-bottom: 18px; text-align: center;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4); transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.45); transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer;
         }
-        .course-card:hover { border-color: var(--gold); }
+        .course-card:hover { border-color: var(--silver-light); }
         .course-label {
             font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2.5px;
-            color: var(--gold); margin-bottom: 6px; display: block;
+            color: var(--silver); margin-bottom: 6px; display: block;
         }
         .course-title {
             font-family: 'Cormorant Garamond', serif; font-size: 1.65rem;
-            font-weight: 600; color: var(--gold-light); margin-bottom: 8px;
+            font-weight: 600; color: var(--silver-light); margin-bottom: 8px;
         }
         .course-desc { font-size: 0.9rem; color: var(--text-light); font-weight: 300; }
         .course-extra {
             display: none; margin-top: 12px; padding-top: 12px;
-            border-top: 1px dashed rgba(212, 175, 55, 0.3); font-size: 0.8rem;
+            border-top: 1px dashed rgba(192, 200, 212, 0.3); font-size: 0.8rem;
             color: var(--text-muted); font-style: italic;
         }
         .course-card.open .course-extra { display: block; }
@@ -88,31 +88,31 @@
             margin-bottom: 15px; font-style: italic;
         }
         .wine-item {
-            background-color: var(--bg-card); border-left: 3px solid var(--gold);
+            background-color: var(--bg-card); border-left: 3px solid var(--silver);
             border-radius: 8px; padding: 18px; margin-bottom: 15px;
         }
-        .wine-pairing { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); }
-        .wine-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold-light); margin: 4px 0; }
+        .wine-pairing { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--silver); }
+        .wine-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--silver-light); margin: 4px 0; }
         .wine-notes { font-size: 0.85rem; color: var(--text-muted); }
         .bts-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .bts-card {
             background-color: var(--bg-card); border-radius: 12px;
-            overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden; border: 1px solid rgba(192, 200, 212, 0.2);
         }
         .bts-placeholder {
-            width: 100%; height: 200px; background: linear-gradient(45deg, #092017, #164231);
+            width: 100%; height: 200px; background: linear-gradient(45deg, #091221, #172b4d);
             display: flex; align-items: center; justify-content: center;
-            color: var(--gold); font-size: 0.85rem; text-align: center; padding: 20px;
+            color: var(--silver-light); font-size: 0.85rem; text-align: center; padding: 20px;
         }
         .bts-img { width: 100%; height: 220px; object-fit: cover; display: block; }
         .bts-caption { padding: 15px; font-size: 0.85rem; color: var(--text-light); }
         .review-section {
-            background-color: var(--bg-card); border: 1px solid rgba(212, 175, 55, 0.25);
+            background-color: var(--bg-card); border: 1px solid rgba(192, 200, 212, 0.25);
             border-radius: 12px; padding: 20px; margin-bottom: 20px;
         }
         .review-section h3 {
-            font-family: 'Cormorant Garamond', serif; color: var(--gold-light); font-size: 1.5rem;
-            margin-bottom: 15px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 8px;
+            font-family: 'Cormorant Garamond', serif; color: var(--silver-light); font-size: 1.5rem;
+            margin-bottom: 15px; border-bottom: 1px solid rgba(192, 200, 212, 0.2); padding-bottom: 8px;
         }
         .rating-row {
             display: flex; justify-content: space-between; align-items: center;
@@ -121,29 +121,29 @@
         .rating-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .rating-label { font-size: 0.9rem; color: var(--text-light); }
         .stars { display: flex; gap: 5px; }
-        .star { font-size: 1.4rem; color: #3a5248; cursor: pointer; transition: color 0.2s, transform 0.1s; }
-        .star.selected { color: var(--gold); }
+        .star { font-size: 1.4rem; color: #2b3c59; cursor: pointer; transition: color 0.2s, transform 0.1s; }
+        .star.selected { color: var(--silver-light); text-shadow: 0 0 8px rgba(238, 242, 247, 0.6); }
         .star:active { transform: scale(1.2); }
         textarea, input[type="text"], select {
-            width: 100%; background-color: var(--bg-dark); border: 1px solid rgba(212, 175, 55, 0.4);
+            width: 100%; background-color: var(--bg-dark); border: 1px solid rgba(192, 200, 212, 0.4);
             border-radius: 8px; padding: 12px; color: var(--text-light);
             font-family: 'Montserrat', sans-serif; font-size: 0.9rem; margin-top: 10px;
         }
-        .btn-gold {
-            width: 100%; background: linear-gradient(135deg, #d4af37 0%, #aa8520 100%);
-            color: #071912; border: none; border-radius: 8px; padding: 14px;
+        .btn-silver {
+            width: 100%; background: linear-gradient(135deg, #eef2f7 0%, #aeb8c7 100%);
+            color: #070d19; border: none; border-radius: 8px; padding: 14px;
             font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.95rem;
             text-transform: uppercase; letter-spacing: 1px; cursor: pointer; margin-top: 15px;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 4px 15px rgba(192, 200, 212, 0.25);
         }
         #review-result {
             display: none; margin-top: 20px; padding: 20px;
-            background-color: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold);
+            background-color: rgba(192, 200, 212, 0.1); border: 1px solid var(--silver-light);
             border-radius: 12px; text-align: center;
         }
         nav {
-            position: fixed; bottom: 0; left: 0; width: 100%; background-color: #05120d;
-            border-top: 1px solid rgba(212, 175, 55, 0.3); display: flex;
+            position: fixed; bottom: 0; left: 0; width: 100%; background-color: #040811;
+            border-top: 1px solid rgba(192, 200, 212, 0.3); display: flex;
             justify-content: space-around; padding: 10px 5px; z-index: 999;
         }
         .nav-btn {
@@ -153,7 +153,7 @@
             cursor: pointer; width: 25%; transition: color 0.2s;
         }
         .nav-btn span.icon { font-size: 1.3rem; }
-        .nav-btn.active { color: var(--gold); font-weight: 600; }
+        .nav-btn.active { color: var(--silver-light); font-weight: 600; }
     </style>
 </head>
 
@@ -162,8 +162,8 @@
 
     <header>
         <div class="subtitle">Komen Eten 2026</div>
-        <h1>Restaurant AuRo</h1>
-        <div class="chefs-tagline">Door Chefs Robin & Aurélie</div>
+        <h1>Table d'AuRo</h1>
+        <div class="chefs-tagline">Door Chefs Aurélie & Robin</div>
         <div class="divider">✦ ✦ ✦</div>
     </header>
 
@@ -171,9 +171,9 @@
         <!-- TAB 1: MENU -->
         <div id="tab-menu" class="tab-content active">
             <div class="welcome-box">
-                Welkom beste gasten <strong>Hanne & Sebastian</strong>! Leun achterover en laat je vanavond culinair verwennen door team AuRo.
+                Welkom beste gasten <strong>Hanne & Sebastian</strong>! Leun achterover en laat je vanavond culinair verwennen door team Table d'AuRo.
             </div>
-            <p class="tap-hint">Tik op een gerecht voor de toelichting van Chefs Robin & Aurélie</p>
+            <p class="tap-hint">Tik op een gerecht voor de toelichting van Chefs Aurélie & Robin</p>
 
             <div class="course-card" onclick="this.classList.toggle('open')">
                 <span class="course-label">Amuse-Bouche</span>
@@ -236,12 +236,12 @@
         <!-- TAB 3: BEHIND THE SCENES -->
         <div id="tab-bts" class="tab-content">
             <h2 class="course-title" style="text-align:center; margin-bottom:20px;">Behind the Scenes</h2>
-            <p class="tap-hint">Een exclusief kijkje in de keuken van Robin & Aurélie</p>
+            <p class="tap-hint">Een exclusief kijkje in de keuken van Aurélie & Robin</p>
 
             <div class="bts-grid">
                 <div class="bts-card">
-                    <div class="bts-placeholder">📸 Plaats hier een foto van Chefs Robin & Aurélie in actie</div>
-                    <div class="bts-caption"><strong>De voorbereiding:</strong> Het keukenduo van AuRo druk in de weer om alle ingrediënten tot in de puntjes voor te bereiden.</div>
+                    <div class="bts-placeholder">📸 Plaats hier een foto van Chefs Aurélie & Robin in actie</div>
+                    <div class="bts-caption"><strong>De voorbereiding:</strong> Het keukenduo van Table d'AuRo druk in de weer om alle ingrediënten tot in de puntjes voor te bereiden.</div>
                 </div>
 
                 <div class="bts-card">
@@ -254,7 +254,7 @@
         <!-- TAB 4: BEOORDEEL DE CHEF -->
         <div id="tab-review" class="tab-content">
             <h2 class="course-title" style="text-align:center; margin-bottom:5px;">Komen Eten Jury</h2>
-            <p class="tap-hint">Hanne & Sebastian: geef jullie eerlijke (maar milde) punten aan Chefs Robin & Aurélie!</p>
+            <p class="tap-hint">Hanne & Sebastian: geef jullie eerlijke (maar milde) punten aan Chefs Aurélie & Robin!</p>
 
             <div class="review-section">
                 <h3>1. Kwaliteit van het eten</h3>
@@ -306,14 +306,14 @@
                     <option value="Hanne">Jurylid: Hanne</option>
                     <option value="Sebastian">Jurylid: Sebastian</option>
                 </select>
-                <textarea id="guest-comment" rows="3" placeholder="Laat een berichtje achter voor Chefs Robin & Aurélie..."></textarea>
-                <button class="btn-gold" onclick="submitReview()">Punten Indienen</button>
+                <textarea id="guest-comment" rows="3" placeholder="Laat een berichtje achter voor Chefs Aurélie & Robin..."></textarea>
+                <button class="btn-silver" onclick="submitReview()">Punten Indienen</button>
             </div>
 
             <div id="review-result">
-                <h3 style="font-family:'Cormorant Garamond', serif; color:var(--gold-light); font-size:1.6rem;">Bedankt voor jullie oordeel! 🥂</h3>
+                <h3 style="font-family:'Cormorant Garamond', serif; color:var(--silver-light); font-size:1.6rem;">Bedankt voor jullie oordeel! 🥂</h3>
                 <p id="score-summary" style="margin: 10px 0; font-size:0.9rem;"></p>
-                <button class="btn-gold" style="margin-top:10px; font-size:0.8rem;" onclick="shareWhatsApp()">Deel punten via WhatsApp</button>
+                <button class="btn-silver" style="margin-top:10px; font-size:0.8rem;" onclick="shareWhatsApp()">Deel punten via WhatsApp</button>
             </div>
         </div>
     </div>
@@ -395,9 +395,9 @@
                 details += `• ${cat}: ${'⭐'.repeat(score)}\n`;
             }
             const avg = count > 0 ? (total / count).toFixed(1) : "5.0";
-            document.getElementById('score-summary').innerHTML = `Eindscore van <strong>${name}</strong> voor Restaurant AuRo: <strong>${avg} / 5</strong>`;
+            document.getElementById('score-summary').innerHTML = `Eindscore van <strong>${name}</strong> voor Table d'AuRo: <strong>${avg} / 5</strong>`;
             document.getElementById('review-result').style.display = 'block';
-            whatsappText = `🎄 *Komen Eten 2026 — Restaurant AuRo* 🎄\nJurylid: *${name}*\nEindscore voor Chefs Robin & Aurélie: *${avg}/5*\n\n${details}`;
+            whatsappText = `❄️ *Komen Eten 2026 — Table d'AuRo* ❄️\nJurylid: *${name}*\nEindscore voor Chefs Aurélie & Robin: *${avg}/5*\n\n${details}`;
             if(comment) whatsappText += `\n💬 "${comment}"`;
         }
 
