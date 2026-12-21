@@ -554,7 +554,7 @@
             }
         ];
 
-        let currentQ = 0;
+                let currentQ = 0;
         let quizScore = 0;
 
         function loadQuestion() {
@@ -580,16 +580,21 @@
             const buttons = document.querySelectorAll('.quiz-option');
             buttons.forEach(b => b.disabled = true);
 
+            const cleanFact = data.fact.replace(/^(Juist!|Exact!|Helemaal goed!|Top!|Ja!|Klopt!|Schot in de roos!|Indrukwekkend!|Wat een kennis!)\s*/i, '');
+            const factDiv = document.getElementById('quiz-fact');
+
             if (selectedIdx === data.answer) {
                 clickedBtn.classList.add('correct');
                 quizScore++;
+                factDiv.innerHTML = `<strong style="color:#3fb950;">✅ Juist!</strong> ${cleanFact}`;
+                factDiv.style.borderLeftColor = '#3fb950';
             } else {
                 clickedBtn.classList.add('wrong');
                 buttons[data.answer].classList.add('correct');
+                factDiv.innerHTML = `<strong style="color:#f85149;">❌ Helaas, fout!</strong> ${cleanFact}`;
+                factDiv.style.borderLeftColor = '#f85149';
             }
 
-            const factDiv = document.getElementById('quiz-fact');
-            factDiv.innerText = data.fact;
             factDiv.style.display = 'block';
             document.getElementById('quiz-next-btn').style.display = 'block';
         }
