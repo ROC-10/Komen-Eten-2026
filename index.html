@@ -16,12 +16,9 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            font-family: 'Montserrat', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-            padding-bottom: 85px;
+            background-color: var(--bg-dark); color: var(--text-light);
+            font-family: 'Montserrat', sans-serif; line-height: 1.6;
+            overflow-x: hidden; padding-bottom: 85px;
         }
         #snow-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -87,8 +84,8 @@
             text-align: center; font-size: 0.75rem; color: var(--text-muted);
             margin-bottom: 15px; font-style: italic;
         }
-        /* Dranken styling */
-        .drink-course-header {
+
+                .drink-course-header {
             font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
             color: var(--silver-light); margin: 22px 0 10px; padding-bottom: 4px;
             border-bottom: 1px solid rgba(192, 200, 212, 0.2);
@@ -98,10 +95,7 @@
             border-radius: 8px; padding: 15px; margin-bottom: 12px;
             display: flex; gap: 14px; align-items: center;
         }
-        .wine-item.junior {
-            border-left: 3px solid #5c85d6;
-            background-color: rgba(14, 26, 46, 0.7);
-        }
+        .wine-item.junior { border-left: 3px solid #5c85d6; background-color: rgba(14, 26, 46, 0.7); }
         .wine-info { flex: 1; }
         .wine-pairing { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--silver); }
         .wine-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--silver-light); margin: 2px 0 4px; }
@@ -110,7 +104,6 @@
             width: 68px; height: 105px; object-fit: cover; border-radius: 8px;
             border: 1px solid rgba(192, 200, 212, 0.3); cursor: zoom-in; flex-shrink: 0;
         }
-        /* Lightbox voor vergrote foto's */
         #photo-modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(4, 8, 17, 0.92); z-index: 2000;
@@ -124,7 +117,6 @@
             margin-top: 15px; font-family: 'Cormorant Garamond', serif;
             font-size: 1.3rem; color: var(--silver-light); text-align: center;
         }
-        /* Behind the scenes */
         .bts-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .bts-card {
             background-color: var(--bg-card); border-radius: 12px;
@@ -137,7 +129,27 @@
         }
         .bts-img { width: 100%; height: 220px; object-fit: cover; display: block; }
         .bts-caption { padding: 15px; font-size: 0.85rem; color: var(--text-light); }
-        /* Jury */
+        .quiz-card {
+            background-color: var(--bg-card); border: 1px solid rgba(192, 200, 212, 0.3);
+            border-radius: 12px; padding: 22px; margin-bottom: 20px;
+        }
+        .quiz-progress { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--silver); margin-bottom: 8px; }
+        .quiz-question { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--silver-light); margin-bottom: 18px; line-height: 1.3; }
+        .quiz-option {
+            display: block; width: 100%; text-align: left;
+            background-color: var(--bg-dark); border: 1px solid rgba(192, 200, 212, 0.3);
+            border-radius: 8px; padding: 13px 15px; margin-bottom: 10px;
+            color: var(--text-light); font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+        }
+        .quiz-option:hover:not(:disabled) { border-color: var(--silver-light); background-color: #13223d; }
+        .quiz-option.correct { background-color: rgba(46, 160, 67, 0.25); border-color: #3fb950; color: #ffffff; font-weight: 600; }
+        .quiz-option.wrong { background-color: rgba(248, 81, 73, 0.25); border-color: #f85149; color: #ffb3b0; }
+        .quiz-fact {
+            display: none; margin-top: 15px; padding: 14px; border-radius: 8px;
+            background-color: rgba(192, 200, 212, 0.1); border-left: 3px solid var(--silver-light);
+            font-size: 0.85rem; color: var(--silver-light);
+        }
         .review-section {
             background-color: var(--bg-card); border: 1px solid rgba(192, 200, 212, 0.25);
             border-radius: 12px; padding: 20px; margin-bottom: 20px;
@@ -176,23 +188,21 @@
         nav {
             position: fixed; bottom: 0; left: 0; width: 100%; background-color: #040811;
             border-top: 1px solid rgba(192, 200, 212, 0.3); display: flex;
-            justify-content: space-around; padding: 10px 5px; z-index: 999;
+            justify-content: space-around; padding: 10px 2px; z-index: 999;
         }
         .nav-btn {
             background: none; border: none; color: var(--text-muted);
-            font-family: 'Montserrat', sans-serif; font-size: 0.7rem;
+            font-family: 'Montserrat', sans-serif; font-size: 0.65rem;
             display: flex; flex-direction: column; align-items: center; gap: 4px;
-            cursor: pointer; width: 25%; transition: color 0.2s;
+            cursor: pointer; width: 20%; transition: color 0.2s;
         }
-        .nav-btn span.icon { font-size: 1.3rem; }
+        .nav-btn span.icon { font-size: 1.25rem; }
         .nav-btn.active { color: var(--silver-light); font-weight: 600; }
     </style>
 </head>
-
 <body>
     <div id="snow-container"></div>
 
-    <!-- Vergrote foto weergave bij klikken -->
     <div id="photo-modal" onclick="this.style.display='none'">
         <img id="modal-img" src="" alt="">
         <div id="photo-modal-caption"></div>
@@ -248,7 +258,6 @@
             <h2 class="course-title" style="text-align:center; margin-bottom:5px;">Drankenarrangement</h2>
             <p class="tap-hint">Tik op een fles om het etiket van dichtbij te bekijken</p>
 
-            <!-- GANG 1: AMUSE -->
             <h3 class="drink-course-header">1. Bij de Amuse (Garnalenkroket)</h3>
             <div class="wine-item">
                 <div class="wine-info">
@@ -267,7 +276,6 @@
                 <img src="fanta.jpg" alt="Fanta Lemon" class="bottle-thumb" onclick="openModal('fanta.jpg', 'Fanta Lemon')">
             </div>
 
-            <!-- GANG 2: VOORGERECHT -->
             <h3 class="drink-course-header">2. Bij het Voorgerecht (Eendenborst)</h3>
             <div class="wine-item">
                 <div class="wine-info">
@@ -286,8 +294,7 @@
                 <img src="spa-cherry.jpg" alt="Spa Fruit Apple Cherry" class="bottle-thumb" onclick="openModal('spa-cherry.jpg', 'Spa Fruit Apple Cherry')">
             </div>
 
-            <!-- GANG 3: HOOFDGERECHT -->
-            <h3 class="drink-course-header">3. Bij het Hoofdgerecht (Scampi & Ravioli)</h3>
+                        <h3 class="drink-course-header">3. Bij het Hoofdgerecht (Scampi & Ravioli)</h3>
             <div class="wine-item">
                 <div class="wine-info">
                     <span class="wine-pairing">Volwassenen</span>
@@ -305,7 +312,6 @@
                 <img src="agrumes.jpg" alt="Schweppes Agrumes" class="bottle-thumb" onclick="openModal('agrumes.jpg', 'Schweppes Agrumes')">
             </div>
 
-            <!-- GANG 4: DESSERT -->
             <h3 class="drink-course-header">4. Bij het Dessert (Moelleux au Chocolat)</h3>
             <div class="wine-item">
                 <div class="wine-info">
@@ -324,6 +330,7 @@
                 <img src="schweppes-pink.jpg" alt="Schweppes Pink" class="bottle-thumb" onclick="openModal('schweppes-pink.jpg', 'Schweppes Pink — Zwarte Bes')">
             </div>
         </div>
+
         <!-- TAB 3: BEHIND THE SCENES -->
         <div id="tab-bts" class="tab-content">
             <h2 class="course-title" style="text-align:center; margin-bottom:20px;">Behind the Scenes</h2>
@@ -341,8 +348,29 @@
                 </div>
             </div>
         </div>
+        <!-- TAB 4: ENTERTAINMENT (QUIZ) -->
+        <div id="tab-quiz" class="tab-content">
+            <h2 class="course-title" style="text-align:center; margin-bottom:5px;">De Grote Table d'AuRo Quiz</h2>
+            <p class="tap-hint">10 culinaire vragen over het menu van vanavond — test jullie fijnproeverskennis!</p>
 
-        <!-- TAB 4: BEOORDEEL DE CHEF -->
+            <div id="quiz-box" class="quiz-card">
+                <div id="quiz-progress" class="quiz-progress">Vraag 1 van 10</div>
+                <div id="quiz-question" class="quiz-question"></div>
+                <div id="quiz-options"></div>
+                <div id="quiz-fact" class="quiz-fact"></div>
+                <button id="quiz-next-btn" class="btn-silver" style="display:none;" onclick="nextQuestion()">Volgende Vraag ➔</button>
+            </div>
+
+            <div id="quiz-end" class="quiz-card" style="display:none; text-align:center;">
+                <h3 style="font-family:'Cormorant Garamond', serif; color:var(--silver-light); font-size:2rem; margin-bottom:10px;">Quiz Voltooid! 🏆</h3>
+                <p id="quiz-final-score" style="font-size:1.1rem; margin-bottom:10px;"></p>
+                <p id="quiz-final-msg" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:15px;"></p>
+                <button class="btn-silver" onclick="shareQuizWhatsApp()">Deel Quizscore via WhatsApp</button>
+                <button class="btn-silver" style="background:transparent; border:1px solid var(--silver); color:var(--silver-light); margin-top:10px;" onclick="restartQuiz()">Opnieuw Spelen</button>
+            </div>
+        </div>
+
+        <!-- TAB 5: BEOORDEEL DE CHEF -->
         <div id="tab-review" class="tab-content">
             <h2 class="course-title" style="text-align:center; margin-bottom:5px;">Komen Eten Jury</h2>
             <p class="tap-hint">Hanne & Sebastian: geef jullie eerlijke (maar milde) punten aan Chefs Aurélie & Robin!</p>
@@ -422,12 +450,15 @@
             <span class="icon">📸</span>
             <span>Making-of</span>
         </button>
+        <button class="nav-btn" onclick="switchTab('quiz', this)">
+            <span class="icon">🎯</span>
+            <span>Spel</span>
+        </button>
         <button class="nav-btn" onclick="switchTab('review', this)">
             <span class="icon">⭐</span>
             <span>Jury</span>
         </button>
     </nav>
-
     <script>
         function switchTab(tabName, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -459,6 +490,138 @@
             }
         }
         createSnow();
+
+        const quizData = [
+            {
+                q: "1. Waar komt de Schotse whiskynaam 'Uigeadail' (uitgesproken als Oeg-a-dal) oorspronkelijk vandaan?",
+                options: ["Schots-Gaelisch voor 'Donkere, mysterieuze plek' (het meer van Ardbeg)", "De naam van de eerste meester-stoker van Ardbeg", "Het betekent 'Turf en Chocolade' in het oud-Keltisch"],
+                answer: 0,
+                fact: "Juist! Loch Uigeadail is het diepe, turfrijke bergmeer hoog achter de Ardbeg-distilleerderij op het eiland Islay."
+            },
+            {
+                q: "2. Wat is het geheime basisingrediënt van echte huisgemaakte mayonaise (zoals bij de amuse)?",
+                options: ["Melk, bloem en boter", "Eigeel, olie, mosterd en een zuurtje (azijn of citroen)", "Slagroom, eiwit en zonnebloempitten"],
+                answer: 1,
+                fact: "Klopt! Door olie druppelsgewijs bij eigeel en mosterd te kloppen ontstaat een romige emulsie."
+            },
+            {
+                q: "3. Waar in Italië komt echte 'Parmigiano Reggiano' (Parmezaanse kaas) uit de raviolivulling vandaan?",
+                options: ["Rond Rome en Napels", "Uit de regio Emilia-Romagna (o.a. Parma en Modena)", "Van het eiland Sicilië"],
+                answer: 1,
+                fact: "Exact! Alleen kaas die volgens strenge regels in die Noord-Italiaanse streek wordt gemaakt mag die naam dragen."
+            },
+            {
+                q: "4. Wat betekent 'Beurre Blanc' letterlijk in het Frans?",
+                options: ["Witte boter", "Zure room", "Geklaarde saus"],
+                answer: 0,
+                fact: "Oui! Een beurre blanc is een klassieke Franse botersaus op basis van ingekookte witte wijn, sjalotjes en koude klontjes boter."
+            },
+            {
+                q: "5. Waarom wordt port (zoals in de portsaus bij de eendenborst) altijd in Portugal gemaakt?",
+                options: ["Omdat de druiven alleen daar groeien", "Alleen versterkte wijn uit de Douro-vallei mag officieel Port heten", "Omdat de flessen daar met de hand worden geblazen"],
+                answer: 1,
+                fact: "Goed zo! De druiven groeien op steile terrassen in de Douro-vallei en tijdens de gisting wordt wijnalcohol toegevoegd."
+            },
+            {
+                q: "6. Wat is het verschil tussen witte en groene asperges (zoals bij het hoofdgerecht)?",
+                options: ["Het zijn twee totaal verschillende planten", "Groene asperges groeien boven de grond in het zonlicht, witte onder de grond", "Groene asperges zijn onrijpe witte asperges"],
+                answer: 1,
+                fact: "Helemaal goed! Door het zonlicht maakt de groene asperge bladgroen (chlorofyl) aan, wat hem een iets pittigere smaak geeft."
+            },
+            {
+                q: "7. Waarom moet je een 'Moelleux au Chocolat' heel kort op hoge temperatuur bakken?",
+                options: ["Zodat de buitenkant gaar wordt, maar de binnenkant vloeibaar blijft", "Anders verbrandt de suiker aan de bovenkant", "Omdat frambozen anders smelten"],
+                answer: 0,
+                fact: "Precies! 'Moelleux' betekent zacht/smeuïg — het geheim van Chefs Aurélie & Robin is de perfecte timing in de oven!"
+            },
+            {
+                q: "8. Uit welk land komt de wijn 'Rabbit Island Pinot Noir' van het voorgerecht?",
+                options: ["Zuid-Afrika", "Nieuw-Zeeland", "Australië"],
+                answer: 1,
+                fact: "Top! Rabbit Island ligt in de zonnige wijnregio Nelson op het Zuidereiland van Nieuw-Zeeland."
+            },
+            {
+                q: "9. Wat is 'Cava' (zoals de Ferriol Brut bij de amuse) precies?",
+                options: ["Spaanse mousserende wijn gemaakt volgens dezelfde methode als Champagne", "Italiaanse witte wijn met toegevoegd koolzuur", "Portugese dessertwijn"],
+                answer: 0,
+                fact: "Ja! Net als bij Champagne krijgt Cava zijn belletjes door een tweede gisting op de fles."
+            },
+            {
+                q: "10. Welke bijzondere naam hebben de twee chefs voor hun restaurant vanavond gekozen?",
+                options: ["Bistro Robélie", "Table d'AuRo", "Chez Hanne & Sebastian"],
+                answer: 1,
+                fact: "Natuurlijk! Table d'AuRo — een samenvoeging van Aurélie & Robin (én een knipoog naar 'goud')!"
+            }
+        ];
+        let currentQ = 0;
+        let quizScore = 0;
+
+        function loadQuestion() {
+            const data = quizData[currentQ];
+            document.getElementById('quiz-progress').innerText = `Vraag ${currentQ + 1} van ${quizData.length}`;
+            document.getElementById('quiz-question').innerText = data.q;
+            document.getElementById('quiz-fact').style.display = 'none';
+            document.getElementById('quiz-next-btn').style.display = 'none';
+
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = '';
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx, clickedBtn) {
+            const data = quizData[currentQ];
+            const buttons = document.querySelectorAll('.quiz-option');
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedIdx === data.answer) {
+                clickedBtn.classList.add('correct');
+                quizScore++;
+            } else {
+                clickedBtn.classList.add('wrong');
+                buttons[data.answer].classList.add('correct');
+            }
+
+            const factDiv = document.getElementById('quiz-fact');
+            factDiv.innerText = data.fact;
+            factDiv.style.display = 'block';
+            document.getElementById('quiz-next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz-box').style.display = 'none';
+                document.getElementById('quiz-end').style.display = 'block';
+                document.getElementById('quiz-final-score').innerHTML = `Jullie score: <strong>${quizScore} op ${quizData.length}</strong>!`;
+                let msg = quizScore >= 8 ? "Echte culinaire kenners! Jullie verdienen een extra glas!" :
+                          quizScore >= 5 ? "Mooie score! Jullie zijn klaar voor het hoofdgerecht." :
+                          "Gelukkig hoeven jullie vanavond alleen te proeven en niet te koken!";
+                document.getElementById('quiz-final-msg').innerText = msg;
+            }
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            quizScore = 0;
+            document.getElementById('quiz-box').style.display = 'block';
+            document.getElementById('quiz-end').style.display = 'none';
+            loadQuestion();
+        }
+
+        function shareQuizWhatsApp() {
+            const text = `🎯 *Table d'AuRo Culinaire Quiz* 🎯\nWij scoorden *${quizScore} op ${quizData.length}* tijdens Komen Eten 2026! 🏆`;
+            window.open(`https://whatsapp.com{encodeURIComponent(text)}`, '_blank');
+        }
+
+        loadQuestion();
 
         const ratings = {};
         document.querySelectorAll('.rating-row').forEach(row => {
@@ -505,5 +668,3 @@
     </script>
 </body>
 </html>
-
-    
