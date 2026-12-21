@@ -491,66 +491,106 @@
         }
         createSnow();
 
-        const quizData = [
+                const quizData = [
             {
                 q: "1. Waar komt de Schotse whiskynaam 'Uigeadail' (uitgesproken als Oeg-a-dal) oorspronkelijk vandaan?",
-                options: ["Schots-Gaelisch voor 'Donkere, mysterieuze plek' (het meer waar Ardbeg haar water haalt)", "De naam van de oprichter van de Ardbeg-distilleerderij in 1815", "Een oude Gaelic term voor 'Turfrook en Sherryvat'"],
-                answer: 0,
-                fact: "Juist! Loch Uigeadail is het diepe, turfrijke bergmeer hoog achter de distilleerderij op het eiland Islay."
+                options: [
+                    "Een oude Gaelic term voor 'Turfrook en Sherryvat'",
+                    "Schots-Gaelisch voor 'Donkere, mysterieuze plek' (het meer waar Ardbeg haar water haalt)",
+                    "De naam van de oprichter van de Ardbeg-distilleerderij in 1815"
+                ],
+                answer: 1,
+                fact: "Loch Uigeadail is het diepe, turfrijke bergmeer hoog achter de distilleerderij op het eiland Islay."
             },
             {
                 q: "2. Hoe noemen chefs de dikke, gebonden garnalenragout (op basis van roux en garnalenfond) die uren moet opstijven voordat je er kroketten van kunt rollen?",
-                options: ["Een salpicon", "Een duxelles", "Een sabayon"],
-                answer: 0,
-                fact: "Een salpicon is een klassieke Franse bereiding waarbij fijn gesneden ingrediënten (zoals grijze garnalen) gebonden worden met een dikke velouté of bechamelsaus. Hoe steviger de salpicon opstijft in de koelkast, hoe krokanter de kroket vanbuiten en hoe smeuïger vanbinnen!"
+                options: [
+                    "Een duxelles",
+                    "Een sabayon",
+                    "Een salpicon"
+                ],
+                answer: 2,
+                fact: "Een salpicon is een klassieke Franse bereiding waarbij fijn gesneden ingrediënten (zoals grijze garnalen) gebonden worden met een dikke velouté of bechamelsaus. Hoe steviger hij opstijft, hoe krokanter de kroket!"
             },
             {
                 q: "3. Waarom snijdt een chef het vet van een eendenborst kruislings in vóór het bakken?",
-                options: ["Zodat het vet makkelijker kan wegsmelten en het vel krokant bakt zonder dat het vlees kromtrekt", "Zodat de portsaus beter in het vlees kan trekken tijdens het braden", "Puurs voor de presentatie op het bord"],
+                options: [
+                    "Zodat het vet makkelijker kan wegsmelten en het vel krokant bakt zonder dat het vlees kromtrekt",
+                    "Zodat de portsaus beter in het vlees kan trekken tijdens het braden",
+                    "Puur voor de presentatie op het bord"
+                ],
                 answer: 0,
-                fact: "Helemaal goed! Door het insnijden (tot net op het vlees) smelt het onderhuidse vet gelijkmatig uit en krijg je een flinterdun, krokant korstje."
+                fact: "Door het insnijden (tot net op het vlees) smelt het onderhuidse vet gelijkmatig uit en krijg je een flinterdun, krokant korstje."
             },
             {
                 q: "4. Wat is het cruciale keukengeheim om te voorkomen dat een 'Beurre Blanc' gaat schiften?",
-                options: ["Ijskoude klontjes boter kloppen door een lauwwarme reductie van witte wijn en sjalot", "Gesmolten boter heel snel laten koken met citroensap", "Een lepel bloem toevoegen om de boter en wijn te binden"],
-                answer: 0,
-                fact: "Top! Door koude boter stukje voor stukje op laag vuur te monteren ontstaat een fluweelzachte emulsie zonder bloem of room."
+                options: [
+                    "Gesmolten boter heel snel laten koken met citroensap",
+                    "Ijskoude klontjes boter kloppen door een lauwwarme reductie van witte wijn en sjalot",
+                    "Een lepel bloem toevoegen om de boter en wijn te binden"
+                ],
+                answer: 1,
+                fact: "Door koude boter stukje voor stukje op laag vuur te monteren ontstaat een fluweelzachte emulsie zonder bloem of room."
             },
             {
                 q: "5. Waar komt 'Schweppes Agrumes' oorspronkelijk vandaan, en welke 4 citrusvruchten zitten erin?",
-                options: ["Uit Frankrijk: sinaasappel, pompelmoes, limoen en mandarijn", "Uit Spanje: citroen, bloedsinaasappel, yuzu en bergamot", "Uit Italië: citroen, limoen, kumquat en grapefruit"],
-                answer: 0,
-                fact: "Ja! Agrumes is het Franse woord voor citrusvruchten, en deze frisdrank werd eind jaren '90 speciaal voor de Franse markt ontwikkeld."
+                options: [
+                    "Uit Spanje: citroen, bloedsinaasappel, yuzu en bergamot",
+                    "Uit Italië: citroen, limoen, kumquat en grapefruit",
+                    "Uit Frankrijk: sinaasappel, pompelmoes, limoen en mandarijn"
+                ],
+                answer: 2,
+                fact: "Agrumes is het Franse woord voor citrusvruchten, en deze frisdrank werd eind jaren '90 speciaal voor de Franse markt ontwikkeld."
             },
             {
                 q: "6. Wat is het verschil tussen witte en groene asperges (zoals bij het hoofdgerecht)?",
-                options: ["Het zijn twee verschillende plantenrassen", "Groene asperges groeien boven de grond in het zonlicht, witte onder de grond", "Groene asperges zijn jonge, onrijpe witte asperges"],
+                options: [
+                    "Het zijn twee verschillende plantenrassen",
+                    "Groene asperges groeien boven de grond in het zonlicht, witte onder de grond",
+                    "Groene asperges zijn jonge, onrijpe witte asperges"
+                ],
                 answer: 1,
-                fact: "Klopt! Door het zonlicht maakt de groene asperge bladgroen (chlorofyl) aan, wat hem een iets kruidigere smaak geeft en schillen overbodig maakt."
+                fact: "Door het zonlicht maakt de groene asperge bladgroen (chlorofyl) aan, wat hem een iets kruidigere smaak geeft en schillen overbodig maakt."
             },
             {
                 q: "7. Waarom wordt bij echte Port (zoals in de portsaus) tijdens de gisting wijnalcohol (aguardente) toegevoegd?",
-                options: ["Om de gistcellen te stoppen zodat een deel van de natuurlijke druivensuikers behouden blijft", "Om de wijn sneller te laten rijpen op stalen tanks", "Omdat de druiven in de Douro-vallei anders te zuur zijn"],
+                options: [
+                    "Om de gistcellen te stoppen zodat een deel van de natuurlijke druivensuikers behouden blijft",
+                    "Om de wijn sneller te laten rijpen op stalen tanks",
+                    "Omdat de druiven in de Douro-vallei anders te zuur zijn"
+                ],
                 answer: 0,
-                fact: "Schot in de roos! Door de alcohol stijgt het alcoholpercentage naar ~20%, sterven de gisten af en blijft de port heerlijk rijk en zoet."
+                fact: "Door de alcohol stijgt het alcoholpercentage naar ~20%, sterven de gisten af en blijft de port heerlijk rijk en zoet."
             },
             {
                 q: "8. Uit welke specifieke Chileense wijnvallei komt de 'Casa Solis Reserva Chardonnay' van het hoofdgerecht?",
-                options: ["Casablanca Valley (gekoeld door de koude zeewind van de Stille Oceaan)", "Maipo Valley (warm en droog aan de voet van het Andesgebergte)", "Mendoza (hooggelegen op de grens met Argentinië)"],
-                answer: 0,
-                fact: "Indrukwekkend! De koele zeemist in Casablanca Valley zorgt ervoor dat Chardonnay traag rijpt en zijn frisse zuren behoudt."
+                options: [
+                    "Maipo Valley (warm en droog aan de voet van het Andesgebergte)",
+                    "Mendoza (hooggelegen op de grens met Argentinië)",
+                    "Casablanca Valley (gekoeld door de koude zeewind van de Stille Oceaan)"
+                ],
+                answer: 2,
+                fact: "De koele zeemist in Casablanca Valley zorgt ervoor dat Chardonnay traag rijpt en zijn frisse zuren behoudt."
             },
             {
                 q: "9. Hoeveel maanden moet een 'Cava Brut' (zoals de Ferriol) wettelijk minimaal op de fles rijpen ('sur lie')?",
-                options: ["Minimaal 9 maanden", "Minimaal 3 maanden", "Minimaal 24 maanden"],
-                answer: 0,
-                fact: "Juist! Voor een gewone Cava is dat minimaal 9 maanden (voor een Reserva 15 maanden en voor een Gran Reserva 30 maanden)."
+                options: [
+                    "Minimaal 3 maanden",
+                    "Minimaal 9 maanden",
+                    "Minimaal 24 maanden"
+                ],
+                answer: 1,
+                fact: "Voor een gewone Cava is dat minimaal 9 maanden (voor een Reserva 15 maanden en voor een Gran Reserva 30 maanden)."
             },
             {
                 q: "10. Wie bedacht het beroemde verhaal dat de 'Moelleux au Chocolat' (lava cake) per ongeluk ontstond door een te korte baktijd?",
-                options: ["Jean-Georges Vongerichten in New York (1987)", "Auguste Escoffier in Parijs (1903)", "Paul Bocuse in Lyon (1975)"],
+                options: [
+                    "Jean-Georges Vongerichten in New York (1987)",
+                    "Auguste Escoffier in Parijs (1903)",
+                    "Paul Bocuse in Lyon (1975)"
+                ],
                 answer: 0,
-                fact: "Wat een kennis! Chef Jean-Georges haalde een batch chocoladetaartjes te vroeg uit de oven en ontdekte dat de lopende kern een culinaire sensatie was!"
+                fact: "Chef Jean-Georges haalde een batch chocoladetaartjes te vroeg uit de oven en ontdekte dat de lopende kern een culinaire sensatie was!"
             }
         ];
 
