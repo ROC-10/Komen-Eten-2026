@@ -459,7 +459,7 @@
             <span>Jury</span>
         </button>
     </nav>
-    <script>
+        <script>
         function switchTab(tabName, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
@@ -494,65 +494,66 @@
         const quizData = [
             {
                 q: "1. Waar komt de Schotse whiskynaam 'Uigeadail' (uitgesproken als Oeg-a-dal) oorspronkelijk vandaan?",
-                options: ["Schots-Gaelisch voor 'Donkere, mysterieuze plek' (het meer van Ardbeg)", "De naam van de eerste meester-stoker van Ardbeg", "Het betekent 'Turf en Chocolade' in het oud-Keltisch"],
+                options: ["Schots-Gaelisch voor 'Donkere, mysterieuze plek' (het meer waar Ardbeg haar water haalt)", "De naam van de oprichter van de Ardbeg-distilleerderij in 1815", "Een oude Gaelic term voor 'Turfrook en Sherryvat'"],
                 answer: 0,
-                fact: "Juist! Loch Uigeadail is het diepe, turfrijke bergmeer hoog achter de Ardbeg-distilleerderij op het eiland Islay."
+                fact: "Juist! Loch Uigeadail is het diepe, turfrijke bergmeer hoog achter de distilleerderij op het eiland Islay."
             },
             {
-                q: "2. Wat is het geheime basisingrediënt van echte huisgemaakte mayonaise (zoals bij de amuse)?",
-                options: ["Melk, bloem en boter", "Eigeel, olie, mosterd en een zuurtje (azijn of citroen)", "Slagroom, eiwit en zonnebloempitten"],
-                answer: 1,
-                fact: "Klopt! Door olie druppelsgewijs bij eigeel en mosterd te kloppen ontstaat een romige emulsie."
-            },
-            {
-                q: "3. Waar in Italië komt echte 'Parmigiano Reggiano' (Parmezaanse kaas) uit de raviolivulling vandaan?",
-                options: ["Rond Rome en Napels", "Uit de regio Emilia-Romagna (o.a. Parma en Modena)", "Van het eiland Sicilië"],
-                answer: 1,
-                fact: "Exact! Alleen kaas die volgens strenge regels in die Noord-Italiaanse streek wordt gemaakt mag die naam dragen."
-            },
-            {
-                q: "4. Wat betekent 'Beurre Blanc' letterlijk in het Frans?",
-                options: ["Witte boter", "Zure room", "Geklaarde saus"],
+                q: "2. Wat is de officiële Nederlandse naam voor de kleine grijze garnalen in een klassieke garnalenkroket?",
+                options: ["Noordzeegarnaal (Crangon crangon)", "Steurgarnaal (Palaemon serratus)", "Langoustine (Nephrops norvegicus)"],
                 answer: 0,
-                fact: "Oui! Een beurre blanc is een klassieke Franse botersaus op basis van ingekookte witte wijn, sjalotjes en koude klontjes boter."
+                fact: "Exact! De 'Crangon crangon' wordt vaak in de Noordzee gevangen en pas op de boot in zeewater gekookt."
             },
             {
-                q: "5. Waarom wordt port (zoals in de portsaus bij de eendenborst) altijd in Portugal gemaakt?",
-                options: ["Omdat de druiven alleen daar groeien", "Alleen versterkte wijn uit de Douro-vallei mag officieel Port heten", "Omdat de flessen daar met de hand worden geblazen"],
-                answer: 1,
-                fact: "Goed zo! De druiven groeien op steile terrassen in de Douro-vallei en tijdens de gisting wordt wijnalcohol toegevoegd."
+                q: "3. Waarom snijdt een chef het vet van een eendenborst kruislings in vóór het bakken?",
+                options: ["Zodat het vet makkelijker kan wegsmelten en het vel krokant bakt zonder dat het vlees kromtrekt", "Zodat de portsaus beter in het vlees kan trekken tijdens het braden", "Puurs voor de presentatie op het bord"],
+                answer: 0,
+                fact: "Helemaal goed! Door het insnijden (tot net op het vlees) smelt het onderhuidse vet gelijkmatig uit en krijg je een flinterdun, krokant korstje."
+            },
+            {
+                q: "4. Wat is het cruciale keukengeheim om te voorkomen dat een 'Beurre Blanc' gaat schiften?",
+                options: ["Ijskoude klontjes boter kloppen door een lauwwarme reductie van witte wijn en sjalot", "Gesmolten boter heel snel laten koken met citroensap", "Een lepel bloem toevoegen om de boter en wijn te binden"],
+                answer: 0,
+                fact: "Top! Door koude boter stukje voor stukje op laag vuur te monteren ontstaat een fluweelzachte emulsie zonder bloem of room."
+            },
+            {
+                q: "5. Waar komt 'Schweppes Agrumes' oorspronkelijk vandaan, en welke 4 citrusvruchten zitten erin?",
+                options: ["Uit Frankrijk: sinaasappel, pompelmoes, limoen en mandarijn", "Uit Spanje: citroen, bloedsinaasappel, yuzu en bergamot", "Uit Italië: citroen, limoen, kumquat en grapefruit"],
+                answer: 0,
+                fact: "Ja! Agrumes is het Franse woord voor citrusvruchten, en deze frisdrank werd eind jaren '90 speciaal voor de Franse markt ontwikkeld."
             },
             {
                 q: "6. Wat is het verschil tussen witte en groene asperges (zoals bij het hoofdgerecht)?",
-                options: ["Het zijn twee totaal verschillende planten", "Groene asperges groeien boven de grond in het zonlicht, witte onder de grond", "Groene asperges zijn onrijpe witte asperges"],
+                options: ["Het zijn twee verschillende plantenrassen", "Groene asperges groeien boven de grond in het zonlicht, witte onder de grond", "Groene asperges zijn jonge, onrijpe witte asperges"],
                 answer: 1,
-                fact: "Helemaal goed! Door het zonlicht maakt de groene asperge bladgroen (chlorofyl) aan, wat hem een iets pittigere smaak geeft."
+                fact: "Klopt! Door het zonlicht maakt de groene asperge bladgroen (chlorofyl) aan, wat hem een iets kruidigere smaak geeft en schillen overbodig maakt."
             },
             {
-                q: "7. Waarom moet je een 'Moelleux au Chocolat' heel kort op hoge temperatuur bakken?",
-                options: ["Zodat de buitenkant gaar wordt, maar de binnenkant vloeibaar blijft", "Anders verbrandt de suiker aan de bovenkant", "Omdat frambozen anders smelten"],
+                q: "7. Waarom wordt bij echte Port (zoals in de portsaus) tijdens de gisting wijnalcohol (aguardente) toegevoegd?",
+                options: ["Om de gistcellen te stoppen zodat een deel van de natuurlijke druivensuikers behouden blijft", "Om de wijn sneller te laten rijpen op stalen tanks", "Omdat de druiven in de Douro-vallei anders te zuur zijn"],
                 answer: 0,
-                fact: "Precies! 'Moelleux' betekent zacht/smeuïg — het geheim van Chefs Aurélie & Robin is de perfecte timing in de oven!"
+                fact: "Schot in de roos! Door de alcohol stijgt het alcoholpercentage naar ~20%, sterven de gisten af en blijft de port heerlijk rijk en zoet."
             },
             {
-                q: "8. Uit welk land komt de wijn 'Rabbit Island Pinot Noir' van het voorgerecht?",
-                options: ["Zuid-Afrika", "Nieuw-Zeeland", "Australië"],
-                answer: 1,
-                fact: "Top! Rabbit Island ligt in de zonnige wijnregio Nelson op het Zuidereiland van Nieuw-Zeeland."
-            },
-            {
-                q: "9. Wat is 'Cava' (zoals de Ferriol Brut bij de amuse) precies?",
-                options: ["Spaanse mousserende wijn gemaakt volgens dezelfde methode als Champagne", "Italiaanse witte wijn met toegevoegd koolzuur", "Portugese dessertwijn"],
+                q: "8. Uit welke specifieke Chileense wijnvallei komt de 'Casa Solis Reserva Chardonnay' van het hoofdgerecht?",
+                options: ["Casablanca Valley (gekoeld door de koude zeewind van de Stille Oceaan)", "Maipo Valley (warm en droog aan de voet van het Andesgebergte)", "Mendoza (hooggelegen op de grens met Argentinië)"],
                 answer: 0,
-                fact: "Ja! Net als bij Champagne krijgt Cava zijn belletjes door een tweede gisting op de fles."
+                fact: "Indrukwekkend! De koele zeemist in Casablanca Valley zorgt ervoor dat Chardonnay traag rijpt en zijn frisse zuren behoudt."
             },
             {
-                q: "10. Welke bijzondere naam hebben de twee chefs voor hun restaurant vanavond gekozen?",
-                options: ["Bistro Robélie", "Table d'AuRo", "Chez Hanne & Sebastian"],
-                answer: 1,
-                fact: "Natuurlijk! Table d'AuRo — een samenvoeging van Aurélie & Robin (én een knipoog naar 'goud')!"
+                q: "9. Hoeveel maanden moet een 'Cava Brut' (zoals de Ferriol) wettelijk minimaal op de fles rijpen ('sur lie')?",
+                options: ["Minimaal 9 maanden", "Minimaal 3 maanden", "Minimaal 24 maanden"],
+                answer: 0,
+                fact: "Juist! Voor een gewone Cava is dat minimaal 9 maanden (voor een Reserva 15 maanden en voor een Gran Reserva 30 maanden)."
+            },
+            {
+                q: "10. Wie bedacht het beroemde verhaal dat de 'Moelleux au Chocolat' (lava cake) per ongeluk ontstond door een te korte baktijd?",
+                options: ["Jean-Georges Vongerichten in New York (1987)", "Auguste Escoffier in Parijs (1903)", "Paul Bocuse in Lyon (1975)"],
+                answer: 0,
+                fact: "Wat een kennis! Chef Jean-Georges haalde een batch chocoladetaartjes te vroeg uit de oven en ontdekte dat de lopende kern een culinaire sensatie was!"
             }
         ];
+
         let currentQ = 0;
         let quizScore = 0;
 
