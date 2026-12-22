@@ -662,10 +662,11 @@
             loadQuestion();
         }
 
-        function shareQuizWhatsApp() {
+                function shareQuizWhatsApp() {
             const text = `🎯 *Table d'AuRo Culinaire Quiz* 🎯\nWij scoorden *${quizScore} op ${quizData.length}* tijdens Komen Eten 2026! 🏆`;
-            window.open(`https://whatsapp.com{encodeURIComponent(text)}`, '_blank');
+            window.open('https://whatsapp.com' + encodeURIComponent(text), '_blank');
         }
+
 
         loadQuestion();
 
@@ -707,10 +708,10 @@
             if(comment) whatsappText += `\n💬 "${comment}"`;
         }
 
-        function shareWhatsApp() {
-            const url = `https://whatsapp.com{encodeURIComponent(whatsappText)}`;
-            window.open(url, '_blank');
+                function shareWhatsApp() {
+            window.open('https://whatsapp.com' + encodeURIComponent(whatsappText), '_blank');
         }
+
     </script>
 </body>
 </html>
